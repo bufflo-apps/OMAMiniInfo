@@ -1,0 +1,19 @@
+[package]
+name = "omaminiinfo"
+version = "0.3.0"
+description = "OMA Mini Info - tiny always-on-top CPU/MEM/DISK/GPU/temp/LAN numbers (OneMoreApp)"
+authors = ["Bufflo"]
+edition = "2021"
+
+[lib]
+name = "omaminiinfo_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+omaminiinfo-core = { path = "../crates/omaminiinfo-core" }

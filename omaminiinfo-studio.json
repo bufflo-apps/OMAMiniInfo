@@ -1,0 +1,56 @@
+{
+  "apps": [
+    {
+      "alarm_seen_version": "",
+      "design": "Tiny always-on-top one-line strip (430x36), numbers only: CPU % + temp, MEM %, DISK %, GPU % + temp, LAN down/up. Drag anywhere on the strip except the gear (position saved/restored, off-screen corrected), right-click or tiny gear opens settings, tray icon escape for click-through. Rust+Tauri, 10 themes, English default / Korean saved.",
+      "features": [
+        "One-line numbers-only strip 430x36 (1 or 2 lines), always on top by default",
+        "CPU %, CPU temp (hwmon/thermal), MEM %, DISK % (configurable path)",
+        "GPU % + temp via nvidia-smi when present, '-' when unavailable",
+        "LAN down/up speed from /proc/net/dev",
+        "Drag whole strip except gear/settings controls (explicit startDragging + core:window:allow-start-dragging); position saved/restored with off-screen correction and reset-position button",
+        "Click-through with escapes: settings open auto-off, gear-corner hover re-enables clicks, tray icon (settings / toggle click-through / reset position / quit)",
+        "Opacity, font size, refresh interval (default 1s) settings",
+        "Start on login option (autostart .desktop, only when user enables + saves)",
+        "Settings ~/.local/share/omaminiinfo/settings.json",
+        "Common progress status card/toast with completion and error notices (2026-12-23 spec)"
+      ],
+      "github": "",
+      "id": "omaminiinfo",
+      "kind": "desktop",
+      "last_run_method": "",
+      "latest": "v3",
+      "links": [],
+      "memo": "OneMoreApp public name OMA Mini Info. v1 drag did not move (missing allow-start-dragging permission + drag-region only on exact element, numbers/version children swallowed presses). PC build/run, real drag, tray and GPU/sensor values not yet confirmed for v2.",
+      "name": "OMA Mini Info",
+      "site": "",
+      "versions": [
+        {
+          "blocked": false,
+          "date": "2026-12-23",
+          "memo": "",
+          "note": "Common progress status, strip-sized: no popup over the numbers. Saving, resetting position and quitting show working/done/error status phrases in the settings panel; a persistent system-read failure turns the gear into a warning sign with an explanation, and recovery is announced. Strip size, drag, click-through escapes and settings unchanged.",
+          "status": "최신",
+          "version": "v3"
+        },
+        {
+          "blocked": false,
+          "date": "2026-12-22",
+          "memo": "",
+          "note": "Drag fix: explicit startDragging on whole strip except gear/settings, core:window:allow-start-dragging capability, pointer-events none on numbers/version, selection/dragstart blocked. Click-through escapes: gear-corner hover + tray icon, settings-open auto-off kept. Position save trailing-write + close save, off-screen restore correction, reset position. Strip exactly 430x36 at default font.",
+          "status": "이전",
+          "version": "v2"
+        },
+        {
+          "blocked": true,
+          "date": "2026-12-22",
+          "memo": "v1 빌드 금지: 마우스 드래그로 위치 이동이 안 됨 (allow-start-dragging 권한 누락 + 숫자/버전 자식 요소가 드래그 영역 밖). v2 사용.",
+          "note": "First version: tiny always-on-top numbers strip — CPU/MEM/DISK/GPU/temp/LAN, drag+position save, click-through, opacity, autostart option, 10 themes, EN/KO.",
+          "status": "차단",
+          "version": "v1"
+        }
+      ],
+      "zip_prefix": "omaminiinfo"
+    }
+  ]
+}

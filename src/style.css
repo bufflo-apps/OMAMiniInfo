@@ -1,0 +1,45 @@
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:transparent;overflow:hidden;
+  font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--text);
+  -webkit-user-select:none;user-select:none}
+/* Whole strip is the drag area (see app.js startDragging). The numbers and
+   version text must not swallow the mousedown: pointer-events:none makes
+   the strip itself the event target everywhere except the gear button.
+   v1 relied on data-tauri-drag-region, but the dynamically-created <b>
+   number elements and the version span did not carry that attribute, so
+   most of the strip never started a drag. */
+#strip{display:flex;align-items:center;gap:6px;padding:2px 6px;height:36px;
+  background:var(--panel);border:1px solid var(--line);border-radius:6px;
+  white-space:nowrap;cursor:move;touch-action:none;
+  -webkit-user-drag:none}
+body.two #strip{height:auto;min-height:50px}
+#nums{font-size:11px;line-height:1.5;letter-spacing:.2px;pointer-events:none}
+#nums b{color:var(--accent2);font-weight:600;pointer-events:none}
+#gear{background:none;border:none;color:var(--muted);
+  font-size:12px;padding:2px 3px;cursor:pointer;flex:none}
+#gear:hover{color:var(--text)}
+#ver{margin-left:auto;font-size:8px;color:var(--muted);opacity:.7;
+  pointer-events:none;flex:none}
+body.two #nums{white-space:normal}
+#panel{background:var(--panel);border:1px solid var(--line);border-top:none;
+  border-radius:0 0 6px 6px;padding:8px;font-size:12px;font-family:sans-serif;
+  cursor:default}
+#panel .row{display:flex;align-items:center;gap:8px;margin:5px 0}
+#panel label{flex:1;color:var(--muted)}
+#panel .hint{color:var(--muted);font-size:11px;margin:2px 0 4px}
+#panel input[type=text],#panel input[type=number],#panel select{
+  background:var(--input);color:var(--text);border:1px solid var(--line);
+  border-radius:4px;padding:2px 5px;width:110px;
+  -webkit-user-select:text;user-select:text}
+#panel .btns{flex-wrap:wrap}
+#panel .btns button{background:var(--panel2);color:var(--text);
+  border:1px solid var(--line);border-radius:4px;padding:3px 10px;cursor:pointer}
+#panel .btns button:hover{background:var(--hover)}
+#msg{color:var(--accent2);font-size:11px;min-height:14px}
+#panelver{text-align:right;font-size:9px;color:var(--muted);opacity:.75;margin-top:4px}
+
+/* v3: 작업 상태 문구 (팝업 없이 설정 패널 안에서) */
+#msg.working{color:var(--muted)}
+#msg.ok{color:var(--accent2)}
+#msg.err{color:var(--danger,#c0392b)}
+#panel .btns button:disabled{opacity:.5;cursor:default}

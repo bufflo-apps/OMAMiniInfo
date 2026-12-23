@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-theme="black">
+<head>
+<meta charset="utf-8">
+<title>OMA Mini Info</title>
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="strip" title="Drag to move · right-click for settings">
+  <span id="nums">CPU  -%  -°  MEM  -%  DISK  -%  GPU  -%  -°  ↓- ↑-</span>
+  <span id="ver">omaminiinfo-v3</span>
+  <button id="gear" title="Settings">⚙</button>
+</div>
+<div id="panel" hidden>
+  <div class="row"><label data-i18n="top">Always on top</label><input type="checkbox" id="always_on_top"></div>
+  <div class="row"><label data-i18n="click">Click-through</label><input type="checkbox" id="click_through"></div>
+  <div class="hint" data-i18n="clickhint">Click-through: hover the ⚙ corner, or use the tray icon, to get clicks back.</div>
+  <div class="row"><label data-i18n="auto">Start on login</label><input type="checkbox" id="autostart"></div>
+  <div class="row"><label data-i18n="lines">Lines</label>
+    <select id="lines"><option value="1">1</option><option value="2">2</option></select></div>
+  <div class="row"><label data-i18n="font">Font px</label><input type="number" id="font_px" min="9" max="20"></div>
+  <div class="row"><label data-i18n="opacity">Opacity</label><input type="range" id="opacity" min="0.3" max="1" step="0.02"></div>
+  <div class="row"><label data-i18n="interval">Refresh ms</label><input type="number" id="interval_ms" min="250" max="5000" step="250"></div>
+  <div class="row"><label data-i18n="disk">Disk path</label><input type="text" id="disk_path"></div>
+  <div class="row"><label data-i18n="theme">Theme</label><select id="theme"></select></div>
+  <div class="row"><label data-i18n="lang">Language</label>
+    <select id="lang"><option value="en">English</option><option value="ko">한국어</option></select></div>
+  <div class="row btns">
+    <button id="save" data-i18n="save">Save</button>
+    <button id="resetpos" data-i18n="resetpos">Reset position</button>
+    <button id="close" data-i18n="close">Close</button>
+    <button id="quit" data-i18n="quit">Quit</button>
+  </div>
+  <div id="msg" role="status" aria-live="polite"></div>
+  <div id="panelver">omaminiinfo-v3 · v0.3.0</div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
